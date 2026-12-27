@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<!-- If the game says the descVersion is outside the allowed range, copy the
-     descVersion number from any recently updated FS25 mod in your mods folder. -->
-<modDesc descVersion="107">
-    <author>Custom</author>
+<modDesc descVersion="117">
+    <author>jhome</author>
     <version>1.0.0.0</version>
     <title>
         <en>Auto-Stack Bale Area</en>
