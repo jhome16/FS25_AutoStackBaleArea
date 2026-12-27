@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!-- If the game says the descVersion is outside the allowed range, copy the
+     descVersion number from any recently updated FS25 mod in your mods folder. -->
+<modDesc descVersion="107">
+    <author>Custom</author>
+    <version>1.0.0.0</version>
+    <title>
+        <en>Auto-Stack Bale Area</en>
+        <de>Auto-Stapel Ballenplatz</de>
+    </title>
+    <description>
+        <en><![CDATA[A ground-marked bale yard that stacks bales for you, like an autoload trailer.
+
+Drop round or square bales between the yellow posts and leave them. Each bale is moved into the next free spot of a neat stack between the green posts and held there.
+
+Walk or drive up and use the action key:
+- "Release stacked bales": every stacked bale becomes a normal bale you can grab with a spear, fork or grab.
+- "Start bale stacking": bales still in their spots are locked again and new drops are stacked.
+
+The first bale sets the stack size. Bales of a different size are left in the drop area until the stack is empty.]]></en>
+        <de><![CDATA[Ein markierter Ballenplatz, der Ballen automatisch stapelt. Ballen zwischen den gelben Pfosten ablegen, sie werden zwischen den grünen Pfosten gestapelt. Mit der Aktionstaste die Ballen freigeben oder das Stapeln wieder starten.]]></de>
+    </description>
+    <iconFilename>icon_autoStackBaleArea.dds</iconFilename>
+    <multiplayer supported="true"/>
+
+    <extraSourceFiles>
+        <sourceFile filename="scripts/AutoStackBaleAreaStateEvent.lua"/>
+    </extraSourceFiles>
+
+    <placeableSpecializations>
+        <specialization name="autoStackBaleArea" className="PlaceableAutoStackBaleArea" filename="scripts/PlaceableAutoStackBaleArea.lua"/>
+    </placeableSpecializations>
+
+    <placeableTypes>
+        <type name="autoStackBaleArea" parent="simplePlaceable" filename="$dataS/scripts/placeables/Placeable.lua">
+            <specialization name="autoStackBaleArea"/>
+        </type>
+    </placeableTypes>
+
+    <storeItems>
+        <storeItem xmlFilename="autoStackBaleArea.xml"/>
+    </storeItems>
+</modDesc>

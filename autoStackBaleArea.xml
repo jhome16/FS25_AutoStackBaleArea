@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<placeable type="autoStackBaleArea">
+    <storeData>
+        <name>Auto-Stack Bale Area</name>
+        <functions>
+            <function>Drop bales between the yellow posts, they get stacked between the green posts</function>
+            <function>Release the stack to grab bales normally</function>
+        </functions>
+        <image>store_autoStackBaleArea.dds</image>
+        <price>2500</price>
+        <dailyUpkeep>5</dailyUpkeep>
+        <lifetime>1000</lifetime>
+        <rotation>0</rotation>
+        <brand>NONE</brand>
+        <species>placeable</species>
+        <category>sheds</category>
+        <brush>
+            <type>placeable</type>
+            <category>buildings</category>
+            <tab>sheds</tab>
+        </brush>
+    </storeData>
+
+    <base>
+        <filename>autoStackBaleArea.i3d</filename>
+        <canBeRenamed>true</canBeRenamed>
+    </base>
+
+    <placement useRandomYRotation="false" useManualYRotation="true"/>
+
+    <!-- Footprint covers both areas: clears grass/bushes and flattens the ground
+         so stacks sit level. Set requireLeveling="false" to place it on the
+         ground as-is (no terraforming). -->
+    <clearAreas>
+        <clearArea startNode="0>2|0" widthNode="0>2|0|0" heightNode="0>2|0|1"/>
+    </clearAreas>
+    <leveling requireLeveling="true" maxSmoothDistance="3">
+        <levelAreas>
+            <levelArea startNode="0>2|1" widthNode="0>2|1|0" heightNode="0>2|1|1"/>
+        </levelAreas>
+    </leveling>
+    <!-- open-air yard: no indoor (rain-free) area on purpose -->
+    <indoorAreas/>
+    <ai>
+        <updateAreas>
+            <updateArea startNode="0>2|2" endNode="0>2|3"/>
+        </updateAreas>
+    </ai>
+
+    <!--
+        Layout (meters, relative to the placeable's origin; +Z is "forward"):
+          dropArea  = where you put bales down (yellow posts)
+          stackArea = where they get stacked (green posts)
+        If you change a size or position here, move the matching posts in
+        autoStackBaleArea.i3d too (see README.txt) so the markers line up.
+
+        roundBalePyramid="true": lying round bales are stacked as a pyramid,
+          each upper bale nests in the groove between two below it.
+        uprightRoundBales="true" stands round bales on their flat end instead.
+        curbs: 45 cm concrete curbs along the left and right sides of the stack.
+          They slide in to touch the outermost bottom bales so round bales can't
+          roll out sideways. Bales are still taken from the front and back ends.
+          enabled="false" removes them. height / thickness = size of your
+          curb blocks; modelLength = how long the curb row is in the i3d
+          (it's stretched to fit the stack area). gap = space between the curb's TOP EDGE
+          and the bale (round bales curve away below that, so the bottom gap
+          looks bigger). Don't go much below 0 or the curb cuts into the bales.
+        releaseFromTop="false": "Release" frees every stacked bale at once.
+          "true": only frees bales with nothing on top of them; the ones below
+          free up as you take the bales above (most stable for round bales).
+        Bales are taken as soon as they enter the drop area, like the base-game
+        object storage (bales held on a spear/fork/loader are always skipped).
+        requireStill="true": wait until a bale has stopped moving first.
+        settleTime: extra ms a bale must be in the drop area before it's stacked.
+        balesPerStep: bales stacked per check (checks run every 0.1 s).
+        spacing / rowSpacing: gap side to side / front to back. Use a small
+          negative number (e.g. -0.03) to pack them even tighter.
+        Stacks fill from the side furthest from the drop area towards it.
+    -->
+    <autoStackBaleArea roundBalePyramid="true" uprightRoundBales="false" showLabels="true" releaseFromTop="false" requireStill="false" settleTime="0" balesPerStep="8">
+        <dropArea x="0" z="8" width="12" length="4"/>
+        <curbs enabled="true" gap="0.02" height="0.45" thickness="0.1" modelLength="10"/>
+        <stackArea x="0" z="0" width="12" length="10" maxHeight="5" maxLayers="3" spacing="0.01" rowSpacing="0.01" layerGap="0.005" floorOffset="0.02"/>
+    </autoStackBaleArea>
+</placeable>

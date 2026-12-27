@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<i3D name="autoStackBaleArea.i3d" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Asset>
+    <Export program="GIANTS Editor 64bit" version="10.0.14"/>
+  </Asset>
+
+  <Files>
+    <File fileId="5" filename="textures/concrete_diffuse.dds"/>
+    <File fileId="6" filename="textures/concrete_normal.dds"/>
+    <File fileId="7" filename="textures/concrete_specular.dds"/>
+  </Files>
+
+
+  <Materials>
+    <Material name="Concrete" materialId="5">
+      <Texture fileId="5"/>
+      <Normalmap fileId="6"/>
+      <Glossmap fileId="7"/>
+    </Material>
+    <Material name="markerGreen" materialId="6" diffuseColor="0.101961 0.85098 0.2 1" emissiveColor="0.0196078 0.2 0.0509804 1">
+    </Material>
+    <Material name="markerYellow" materialId="7" diffuseColor="1 0.74902 0 1" emissiveColor="0.25098 0.180392 0 1">
+    </Material>
+  </Materials>
+
+
+  <Shapes externalShapesFile="autoStackBaleArea.i3d.shapes">
+  </Shapes>
+
+  <Scene>
+    <TransformGroup name="autoStackBaleArea" nodeId="11">
+      <TransformGroup name="dropMarkers" nodeId="12">
+        <Shape name="dropCorner1" translation="-6.1 0 5.9" shapeId="1" static="true" clipDistance="300" nodeId="13" castsShadows="true" receiveShadows="true" materialIds="7"/>
+        <Shape name="dropCorner2" translation="6.1 0 5.9" shapeId="1" static="true" clipDistance="300" nodeId="14" castsShadows="true" receiveShadows="true" materialIds="7"/>
+        <Shape name="dropCorner3" translation="-6.1 0 10.1" shapeId="1" static="true" clipDistance="300" nodeId="15" castsShadows="true" receiveShadows="true" materialIds="7"/>
+        <Shape name="dropCorner4" translation="6.1 0 10.1" shapeId="1" static="true" clipDistance="300" nodeId="16" castsShadows="true" receiveShadows="true" materialIds="7"/>
+      </TransformGroup>
+      <TransformGroup name="stackMarkers" nodeId="17">
+        <Shape name="stackCorner1" translation="-6.1 0 -5.1" shapeId="1" static="true" clipDistance="300" nodeId="18" castsShadows="true" receiveShadows="true" materialIds="6"/>
+        <Shape name="stackCorner2" translation="6.1 0 -5.1" shapeId="1" static="true" clipDistance="300" nodeId="19" castsShadows="true" receiveShadows="true" materialIds="6"/>
+        <Shape name="stackCorner3" translation="-6.1 0 5.1" shapeId="1" static="true" clipDistance="300" nodeId="20" castsShadows="true" receiveShadows="true" materialIds="6"/>
+        <Shape name="stackCorner4" translation="6.1 0 5.1" shapeId="1" static="true" clipDistance="300" nodeId="21" castsShadows="true" receiveShadows="true" materialIds="6"/>
+      </TransformGroup>
+      <TransformGroup name="areas" nodeId="22">
+        <TransformGroup name="clearAreaStart" translation="-6.2 0 -5.2" nodeId="23">
+          <TransformGroup name="clearAreaWidth" translation="12.4 0 0" nodeId="24"/>
+          <TransformGroup name="clearAreaHeight" translation="0 0 15.4" nodeId="25"/>
+        </TransformGroup>
+        <TransformGroup name="levelAreaStart" translation="-6.2 0 -5.2" nodeId="26">
+          <TransformGroup name="levelAreaWidth" translation="12.4 0 0" nodeId="27"/>
+          <TransformGroup name="levelAreaHeight" translation="0 0 15.4" nodeId="28"/>
+        </TransformGroup>
+        <TransformGroup name="aiUpdateStart" translation="-6.2 0 -5.2" nodeId="29"/>
+        <TransformGroup name="aiUpdateEnd" translation="6.2 0 10.2" nodeId="30"/>
+      </TransformGroup>
+      <TransformGroup name="curbs" nodeId="31">
+        <TransformGroup name="curbLeft" translation="-6.1 0 0" nodeId="32">
+          <Shape name="Concrete Block" translation="0 0.0858841 0" shapeId="2" static="true" collisionFilterGroup="0x40000" collisionFilterMask="0x40000" clipDistance="300" nodeId="33" castsShadows="true" receiveShadows="true" materialIds="5"/>
+          <Shape name="Concrete Block" translation="0 0.0858841 2" shapeId="2" static="true" collisionFilterGroup="0x40000" collisionFilterMask="0x40000" clipDistance="300" nodeId="34" castsShadows="true" receiveShadows="true" materialIds="5"/>
+          <Shape name="Concrete Block" translation="0 0.0858841 4" shapeId="2" static="true" collisionFilterGroup="0x40000" collisionFilterMask="0x40000" clipDistance="300" nodeId="35" castsShadows="true" receiveShadows="true" materialIds="5"/>
+          <Shape name="Concrete Block" translation="0 0.0858841 -2" shapeId="2" static="true" collisionFilterGroup="0x40000" collisionFilterMask="0x40000" clipDistance="300" nodeId="36" castsShadows="true" receiveShadows="true" materialIds="5"/>
+          <Shape name="Concrete Block" translation="0 0.0858841 -4" shapeId="2" static="true" collisionFilterGroup="0x40000" collisionFilterMask="0x40000" clipDistance="300" nodeId="37" castsShadows="true" receiveShadows="true" materialIds="5"/>
+        </TransformGroup>
+        <TransformGroup name="curbRight" translation="6.1 0 0" nodeId="38">
+          <Shape name="Concrete Block" translation="0 0.0858841 0" shapeId="2" static="true" collisionFilterGroup="0x40000" collisionFilterMask="0x40000" clipDistance="300" nodeId="39" castsShadows="true" receiveShadows="true" materialIds="5"/>
+          <Shape name="Concrete Block" translation="0 0.0858841 2" shapeId="2" static="true" collisionFilterGroup="0x40000" collisionFilterMask="0x40000" clipDistance="300" nodeId="40" castsShadows="true" receiveShadows="true" materialIds="5"/>
+          <Shape name="Concrete Block" translation="0 0.0858841 4" shapeId="2" static="true" collisionFilterGroup="0x40000" collisionFilterMask="0x40000" clipDistance="300" nodeId="41" castsShadows="true" receiveShadows="true" materialIds="5"/>
+          <Shape name="Concrete Block" translation="0 0.0858841 -2" shapeId="2" static="true" collisionFilterGroup="0x40000" collisionFilterMask="0x40000" clipDistance="300" nodeId="42" castsShadows="true" receiveShadows="true" materialIds="5"/>
+          <Shape name="Concrete Block" translation="0 0.0858841 -4" shapeId="2" static="true" collisionFilterGroup="0x40000" collisionFilterMask="0x40000" clipDistance="300" nodeId="43" castsShadows="true" receiveShadows="true" materialIds="5"/>
+        </TransformGroup>
+      </TransformGroup>
+    </TransformGroup>
+  </Scene>
+
+</i3D>
