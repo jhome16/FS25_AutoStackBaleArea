@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<l10n>
+	<translationContributors></translationContributors>
+	<texts>
+		<text name="asba_storeName" text="Zone D'Empilage Automatique De Balles" />
+		<text name="asba_storeFunction1" text="Déposez les balles entre les poteaux jaunes, elles sont empilées entre les poteaux verts" />
+		<text name="asba_storeFunction2" text="Libérez la pile pour reprendre les balles normalement" />
+		<text name="asba_label_drop" text="DÉPÔT DE BALLES" />
+		<text name="asba_label_stack" text="PILE DE BALLES - %s" />
+		<text name="asba_state_locked" text="EMPILAGE (balles bloquées)" />
+		<text name="asba_state_releasedTop" text="LIBÉRÉES (balles du haut libres)" />
+		<text name="asba_state_released" text="LIBÉRÉES (balles libres)" />
+		<text name="asba_label_sell" text="POINT DE VENTE (à pied)" />
+		<text name="asba_warn_tooBig" text="Cette balle est trop grande pour la zone d'empilage" />
+		<text name="asba_warn_sizeMismatch" text="La taille de la balle ne correspond pas aux balles déjà empilées ici" />
+		<text name="asba_warn_full" text="La zone d'empilage est pleine (ou les places libres sont bloquées)" />
+		<text name="asba_action_release" text="Libérer les balles empilées" />
+		<text name="asba_action_start" text="Lancer l'empilage des balles" />
+		<text name="asba_action_sell" text="Vendre la zone de balles (%s)" />
+		<text name="asba_dialog_sell" text="Vendre cette zone de balles ? Les balles empilées sont libérées et restent sur place." />
+	</texts>
+</l10n>

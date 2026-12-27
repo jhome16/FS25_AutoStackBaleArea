@@ -37,6 +37,14 @@ local function getSpec(placeable)
     return placeable[PlaceableAutoStackBaleArea.SPEC_NAME]
 end
 
+-- text from translations/translation_<lang>.xml, with the English text as fallback
+local function getText(key, fallback)
+    if g_i18n ~= nil and g_i18n.hasText ~= nil and g_i18n:hasText(key) then
+        return g_i18n:getText(key)
+    end
+    return fallback
+end
+
 -- every shape with a rigid body at or below this node (a curb can be one shape
 -- or a group of blocks, e.g. made in GIANTS Editor)
 local function collectCollisionShapes(node, list)
@@ -651,14 +659,18 @@ function PlaceableAutoStackBaleArea:onDraw()
     end
 
     local x, _, z = getWorldTranslation(spec.dropArea.node)
-    Utils.renderTextAtWorldPosition(x, getTerrainHeight(x, z) + 1.2, z, "BALE DROP", getCorrectTextSize(0.016), 0)
+    Utils.renderTextAtWorldPosition(x, getTerrainHeight(x, z) + 1.2, z, getText("asba_label_drop", "BALE DROP"), getCorrectTextSize(0.016), 0)
 
     local sx, _, sz = getWorldTranslation(spec.stackArea.node)
-    local state = "STACKING (bales locked)"
+    local state = getText("asba_state_locked", "STACKING (bales locked)")
     if not spec.stackingActive then
-        state = spec.releaseFromTop and "RELEASED (top bales free)" or "RELEASED (bales free)"
+        if spec.releaseFromTop then
+            state = getText("asba_state_releasedTop", "RELEASED (top bales free)")
+        else
+            state = getText("asba_state_released", "RELEASED (bales free)")
+        end
     end
-    local text = "BALE STACK - " .. state
+    local text = string.format(getText("asba_label_stack", "BALE STACK - %s"), state)
     if self.isServer then
         local count, total = self:asbaGetStackedCount()
         if total > 0 then
@@ -668,7 +680,7 @@ function PlaceableAutoStackBaleArea:onDraw()
     Utils.renderTextAtWorldPosition(sx, getTerrainHeight(sx, sz) + 1.2, sz, text, getCorrectTextSize(0.016), 0)
 
     local px, py, pz = self:asbaGetSellPoint()
-    Utils.renderTextAtWorldPosition(px, py + 1.0, pz, "SELL SPOT (on foot)", getCorrectTextSize(0.012), 0)
+    Utils.renderTextAtWorldPosition(px, py + 1.0, pz, getText("asba_label_sell", "SELL SPOT (on foot)"), getCorrectTextSize(0.012), 0)
 end
 
 -- outer left corner of the drop area, on the side away from the stack
@@ -1228,11 +1240,11 @@ function PlaceableAutoStackBaleArea:asbaTryStackBale(bale)
         self:asbaBuildSlots(def)
         if #spec.slots == 0 then
             spec.slotDef = nil
-            self:asbaShowWarning("This bale is too big for the stack area")
+            self:asbaShowWarning(getText("asba_warn_tooBig", "This bale is too big for the stack area"))
             return false
         end
     elseif not getDefsMatch(def, spec.slotDef) then
-        self:asbaShowWarning("Bale size doesn't match the bales already stacked here")
+        self:asbaShowWarning(getText("asba_warn_sizeMismatch", "Bale size doesn't match the bales already stacked here"))
         return false
     end
 
@@ -1243,7 +1255,7 @@ function PlaceableAutoStackBaleArea:asbaTryStackBale(bale)
         end
     end
 
-    self:asbaShowWarning("Bale stack area is full (or the free spots are blocked)")
+    self:asbaShowWarning(getText("asba_warn_full", "Bale stack area is full (or the free spots are blocked)"))
     return false
 end
 
@@ -1338,11 +1350,11 @@ function AutoStackBaleAreaActivatable:updateText()
         if self.placeable.getSellPrice ~= nil then
             price = self.placeable:getSellPrice() or 0
         end
-        self.activateText = string.format("Sell bale area (%s)", g_i18n:formatMoney(price, 0, true))
+        self.activateText = string.format(getText("asba_action_sell", "Sell bale area (%s)"), g_i18n:formatMoney(price, 0, true))
     elseif self.placeable:getBaleStackingActive() then
-        self.activateText = "Release stacked bales"
+        self.activateText = getText("asba_action_release", "Release stacked bales")
     else
-        self.activateText = "Start bale stacking"
+        self.activateText = getText("asba_action_start", "Start bale stacking")
     end
 end
 
@@ -1361,7 +1373,7 @@ function AutoStackBaleAreaActivatable:run()
     local spec = getSpec(self.placeable)
     if spec ~= nil and spec.sellMode then
         YesNoDialog.show(AutoStackBaleAreaActivatable.onSellConfirmed, self,
-            "Sell this bale area? Any stacked bales are released and stay where they are.")
+            getText("asba_dialog_sell", "Sell this bale area? Any stacked bales are released and stay where they are."))
         return
     end
     self.placeable:setBaleStackingActive(not self.placeable:getBaleStackingActive())

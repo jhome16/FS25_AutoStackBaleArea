@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<l10n>
+	<translationContributors></translationContributors>
+	<texts>
+		<text name="asba_storeName" text="Площадка Автоматической Укладки Тюков" />
+		<text name="asba_storeFunction1" text="Положите тюки между жёлтыми столбиками, они укладываются в штабель между зелёными" />
+		<text name="asba_storeFunction2" text="Освободите штабель, чтобы забирать тюки как обычно" />
+		<text name="asba_label_drop" text="ВЫГРУЗКА ТЮКОВ" />
+		<text name="asba_label_stack" text="ШТАБЕЛЬ ТЮКОВ - %s" />
+		<text name="asba_state_locked" text="УКЛАДКА (тюки зафиксированы)" />
+		<text name="asba_state_releasedTop" text="ОСВОБОЖДЕНЫ (верхние тюки свободны)" />
+		<text name="asba_state_released" text="ОСВОБОЖДЕНЫ (тюки свободны)" />
+		<text name="asba_label_sell" text="ТОЧКА ПРОДАЖИ (пешком)" />
+		<text name="asba_warn_tooBig" text="Этот тюк слишком велик для площадки штабеля" />
+		<text name="asba_warn_sizeMismatch" text="Размер тюка не совпадает с уже уложенными здесь тюками" />
+		<text name="asba_warn_full" text="Площадка штабеля заполнена (или свободные места заняты)" />
+		<text name="asba_action_release" text="Освободить уложенные тюки" />
+		<text name="asba_action_start" text="Начать укладку тюков" />
+		<text name="asba_action_sell" text="Продать площадку для тюков (%s)" />
+		<text name="asba_dialog_sell" text="Продать эту площадку для тюков? Уложенные тюки будут освобождены и останутся на месте." />
+	</texts>
+</l10n>

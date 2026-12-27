@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<l10n>
+	<translationContributors></translationContributors>
+	<texts>
+		<text name="asba_storeName" text="Plac Automatycznego Układania Bel" />
+		<text name="asba_storeFunction1" text="Odłóż bele między żółtymi słupkami, zostaną ułożone między zielonymi słupkami" />
+		<text name="asba_storeFunction2" text="Zwolnij stos, aby normalnie zabrać bele" />
+		<text name="asba_label_drop" text="ODKŁADANIE BEL" />
+		<text name="asba_label_stack" text="STOS BEL - %s" />
+		<text name="asba_state_locked" text="UKŁADANIE (bele zablokowane)" />
+		<text name="asba_state_releasedTop" text="ZWOLNIONE (górne bele wolne)" />
+		<text name="asba_state_released" text="ZWOLNIONE (bele wolne)" />
+		<text name="asba_label_sell" text="PUNKT SPRZEDAŻY (pieszo)" />
+		<text name="asba_warn_tooBig" text="Ta bela jest za duża na plac układania" />
+		<text name="asba_warn_sizeMismatch" text="Rozmiar beli nie pasuje do bel już ułożonych tutaj" />
+		<text name="asba_warn_full" text="Plac układania jest pełny (lub wolne miejsca są zablokowane)" />
+		<text name="asba_action_release" text="Zwolnij ułożone bele" />
+		<text name="asba_action_start" text="Rozpocznij układanie bel" />
+		<text name="asba_action_sell" text="Sprzedaj plac bel (%s)" />
+		<text name="asba_dialog_sell" text="Sprzedać ten plac bel? Ułożone bele zostaną zwolnione i zostaną na miejscu." />
+	</texts>
+</l10n>

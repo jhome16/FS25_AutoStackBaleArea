@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <placeable type="autoStackBaleArea">
     <storeData>
-        <name>Auto-Stack Bale Area</name>
+        <name>$l10n_asba_storeName</name>
         <functions>
-            <function>Drop bales between the yellow posts, they get stacked between the green posts</function>
-            <function>Release the stack to grab bales normally</function>
+            <function>$l10n_asba_storeFunction1</function>
+            <function>$l10n_asba_storeFunction2</function>
         </functions>
         <image>store_autoStackBaleArea.dds</image>
         <price>2500</price>

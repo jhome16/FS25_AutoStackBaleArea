@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<l10n>
+	<translationContributors></translationContributors>
+	<texts>
+		<text name="asba_storeName" text="Automatische Balenstapelplaats" />
+		<text name="asba_storeFunction1" text="Leg balen tussen de gele paaltjes, ze worden gestapeld tussen de groene paaltjes" />
+		<text name="asba_storeFunction2" text="Geef de stapel vrij om balen normaal op te pakken" />
+		<text name="asba_label_drop" text="BALEN AFLEGGEN" />
+		<text name="asba_label_stack" text="BALENSTAPEL - %s" />
+		<text name="asba_state_locked" text="STAPELEN (balen vastgezet)" />
+		<text name="asba_state_releasedTop" text="VRIJGEGEVEN (bovenste balen vrij)" />
+		<text name="asba_state_released" text="VRIJGEGEVEN (balen vrij)" />
+		<text name="asba_label_sell" text="VERKOOPPUNT (te voet)" />
+		<text name="asba_warn_tooBig" text="Deze baal is te groot voor de stapelplaats" />
+		<text name="asba_warn_sizeMismatch" text="De baalgrootte past niet bij de balen die hier al gestapeld zijn" />
+		<text name="asba_warn_full" text="De stapelplaats is vol (of de vrije plekken zijn geblokkeerd)" />
+		<text name="asba_action_release" text="Gestapelde balen vrijgeven" />
+		<text name="asba_action_start" text="Balen stapelen starten" />
+		<text name="asba_action_sell" text="Balenstapelplaats verkopen (%s)" />
+		<text name="asba_dialog_sell" text="Deze balenstapelplaats verkopen? Gestapelde balen worden vrijgegeven en blijven liggen waar ze zijn." />
+	</texts>
+</l10n>

@@ -1,41 +1,199 @@
-<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="117">
+
     <author>jhome</author>
     <version>1.0.0.0</version>
     <title>
         <en>Auto-Stack Bale Area</en>
-        <de>Auto-Stapel Ballenplatz</de>
+        <de>Automatischer Ballenstapelplatz</de>
+        <fr>Zone D'Empilage Automatique De Balles</fr>
+        <es>Zona de Apilado Automático de Pacas</es>
+        <it>Area di Impilamento Automatico Balle</it>
+        <pl>Plac Automatycznego Układania Bel</pl>
+        <cz>Plocha Pro Automatické Stohování Balíků</cz>
+        <ru>Площадка Автоматической Укладки Тюков</ru>
+        <br>Área de Empilhamento Automático de Fardos</br>
+        <nl>Automatische Balenstapelplaats</nl>
+        <tr>Otomatik Balya İstifleme Alanı</tr>
     </title>
+
     <description>
-        <en><![CDATA[A ground-marked bale yard that stacks bales for you, like an autoload trailer.
+<en><![CDATA[
+Auto-Stack Bale Area.
+A marked bale yard that stacks your bales for you, then lets them go as normal bales when you want them back.
 
-Drop round or square bales between the yellow posts and leave them. Each bale is moved into the next free spot of a neat stack between the green posts and held there.
+- Drop round or square bales between the yellow posts and they are moved straight into a neat stack between the green posts.
+- Lying round bales are stacked as a pyramid, three layers high. Square bales and standing round bales are stacked in columns.
+- Concrete walls on both sides of the stack keep round bales from rolling out.
+- Stacked bales are held in place until you release them, then they are normal bales you can pick up with a spear, fork or grab.
+- Walk or drive up to the area and press the action key to release the bales or start stacking again.
+- To sell it, stand on foot at the SELL SPOT label at the outer left corner of the drop area and press the action key.
+- Works with Universal Autoload trailers and base game bale loaders, and in multiplayer.
 
-Walk or drive up and use the action key:
-- "Release stacked bales": every stacked bale becomes a normal bale you can grab with a spear, fork or grab.
-- "Start bale stacking": bales still in their spots are locked again and new drops are stacked.
+Settings such as stack layout, bale spacing, release mode and wall size can be changed in autoStackBaleArea.xml.
+]]></en>
+<de><![CDATA[
+Automatischer Ballenstapelplatz.
+Ein markierter Ballenplatz, der deine Ballen für dich stapelt und sie als normale Ballen wieder freigibt, wenn du sie brauchst.
 
-The first bale sets the stack size. Bales of a different size are left in the drop area until the stack is empty.]]></en>
-        <de><![CDATA[Ein markierter Ballenplatz, der Ballen automatisch stapelt. Ballen zwischen den gelben Pfosten ablegen, sie werden zwischen den grünen Pfosten gestapelt. Mit der Aktionstaste die Ballen freigeben oder das Stapeln wieder starten.]]></de>
+- Rund- oder Quaderballen zwischen den gelben Pfosten ablegen, sie werden sofort ordentlich zwischen den grünen Pfosten gestapelt.
+- Liegende Rundballen werden als Pyramide in drei Lagen gestapelt. Quaderballen und stehende Rundballen werden in Säulen gestapelt.
+- Betonwände auf beiden Seiten des Stapels verhindern, dass Rundballen herausrollen.
+- Gestapelte Ballen bleiben fixiert, bis du sie freigibst. Danach sind es normale Ballen, die du mit Ballenspieß, Gabel oder Greifer aufnehmen kannst.
+- Zu Fuß oder mit dem Fahrzeug an den Platz heranfahren und mit der Aktionstaste die Ballen freigeben oder das Stapeln wieder starten.
+- Zum Verkaufen zu Fuß zur Markierung VERKAUFSPUNKT an der äußeren linken Ecke der Ablagefläche gehen und die Aktionstaste drücken.
+- Funktioniert mit Universal-Autoload-Anhängern und Ballensammelwagen aus dem Grundspiel sowie im Mehrspielermodus.
+
+Einstellungen wie Stapelform, Ballenabstand, Freigabemodus und Wandgröße lassen sich in autoStackBaleArea.xml ändern.
+]]></de>
+<fr><![CDATA[
+Zone d'empilage automatique de balles.
+Une aire de stockage balisée qui empile vos balles à votre place, puis les rend en balles normales quand vous en avez besoin.
+
+- Déposez des balles rondes ou carrées entre les poteaux jaunes : elles sont aussitôt rangées en pile entre les poteaux verts.
+- Les balles rondes couchées sont empilées en pyramide sur trois couches. Les balles carrées et les balles rondes debout sont empilées en colonnes.
+- Des murets en béton des deux côtés de la pile empêchent les balles rondes de rouler.
+- Les balles empilées restent bloquées jusqu'à ce que vous les libériez. Ce sont ensuite des balles normales à prendre avec une pique, une fourche ou une pince.
+- Approchez-vous à pied ou en véhicule et appuyez sur la touche d'action pour libérer les balles ou relancer l'empilage.
+- Pour la vendre, placez-vous à pied sur le repère POINT DE VENTE, au coin extérieur gauche de la zone de dépôt, et appuyez sur la touche d'action.
+- Fonctionne avec les remorques Universal Autoload et les ramasseuses de balles du jeu de base, ainsi qu'en multijoueur.
+
+Les réglages comme la disposition de la pile, l'espacement des balles, le mode de libération et la taille des murets se modifient dans autoStackBaleArea.xml.
+]]></fr>
+<es><![CDATA[
+Zona de apilado automático de pacas.
+Un patio de pacas señalizado que apila tus pacas por ti y las suelta como pacas normales cuando las necesitas.
+
+- Deja pacas redondas o cuadradas entre los postes amarillos y se colocan al momento en una pila ordenada entre los postes verdes.
+- Las pacas redondas tumbadas se apilan en pirámide de tres capas. Las pacas cuadradas y las redondas de pie se apilan en columnas.
+- Unos muretes de hormigón a ambos lados de la pila evitan que las pacas redondas rueden.
+- Las pacas apiladas quedan bloqueadas hasta que las liberas. Después son pacas normales que puedes coger con un pincho, una horquilla o una pinza.
+- Acércate a pie o en vehículo y pulsa la tecla de acción para liberar las pacas o volver a apilar.
+- Para venderla, ponte a pie en la marca PUNTO DE VENTA, en la esquina exterior izquierda de la zona de depósito, y pulsa la tecla de acción.
+- Funciona con remolques de Universal Autoload y con los recolectores de pacas del juego base, y en multijugador.
+
+Los ajustes como la forma de la pila, la separación de las pacas, el modo de liberación y el tamaño de los muretes se pueden cambiar en autoStackBaleArea.xml.
+]]></es>
+<it><![CDATA[
+Area di impilamento automatico balle.
+Un piazzale per balle segnalato che impila le balle al posto tuo e le rilascia come balle normali quando ti servono.
+
+- Lascia balle tonde o quadrate tra i paletti gialli e vengono subito sistemate in una pila ordinata tra i paletti verdi.
+- Le balle tonde sdraiate vengono impilate a piramide su tre strati. Le balle quadrate e quelle tonde in piedi vengono impilate in colonne.
+- Muretti in cemento ai due lati della pila impediscono alle balle tonde di rotolare via.
+- Le balle impilate restano bloccate finché non le rilasci. Poi sono balle normali da prendere con forca, forcone o pinza.
+- Avvicinati a piedi o con un veicolo e premi il tasto azione per rilasciare le balle o riprendere l'impilamento.
+- Per venderla, mettiti a piedi sul segno PUNTO VENDITA all'angolo esterno sinistro dell'area di deposito e premi il tasto azione.
+- Funziona con i rimorchi Universal Autoload e con i raccoglitori di balle del gioco base, e in multigiocatore.
+
+Le impostazioni come la forma della pila, la distanza tra le balle, la modalità di rilascio e la dimensione dei muretti si cambiano in autoStackBaleArea.xml.
+]]></it>
+<pl><![CDATA[
+Plac automatycznego układania bel.
+Oznaczony plac na bele, który sam układa twoje bele i oddaje je jako zwykłe bele, gdy ich potrzebujesz.
+
+- Odłóż okrągłe lub kostkowe bele między żółtymi słupkami, a od razu trafią do równego stosu między zielonymi słupkami.
+- Leżące bele okrągłe są układane w piramidę w trzech warstwach. Bele kostkowe i stojące bele okrągłe są układane w kolumny.
+- Betonowe murki po obu stronach stosu nie pozwalają belom okrągłym się wytoczyć.
+- Ułożone bele są zablokowane, dopóki ich nie zwolnisz. Potem są zwykłymi belami, które możesz zabrać nabijakiem, widłami lub chwytakiem.
+- Podejdź lub podjedź do placu i naciśnij klawisz akcji, aby zwolnić bele lub ponownie rozpocząć układanie.
+- Aby go sprzedać, stań pieszo przy napisie PUNKT SPRZEDAŻY w zewnętrznym lewym rogu pola odkładania i naciśnij klawisz akcji.
+- Działa z przyczepami Universal Autoload i zbieraczami bel z gry podstawowej, a także w trybie wieloosobowym.
+
+Ustawienia takie jak kształt stosu, odstępy między belami, tryb zwalniania i rozmiar murków można zmienić w autoStackBaleArea.xml.
+]]></pl>
+<cz><![CDATA[
+Plocha pro automatické stohování balíků.
+Označená plocha na balíky, která za vás balíky naskládá a vrátí je jako běžné balíky, když je budete potřebovat.
+
+- Položte kulaté nebo hranaté balíky mezi žluté sloupky a hned se přesunou do úhledného stohu mezi zelenými sloupky.
+- Ležící kulaté balíky se skládají do pyramidy o třech vrstvách. Hranaté balíky a stojící kulaté balíky se skládají do sloupců.
+- Betonové zídky po obou stranách stohu brání kulatým balíkům, aby se odkutálely.
+- Naskládané balíky zůstanou zajištěné, dokud je neuvolníte. Pak jsou to běžné balíky, které naberete bodcem, vidlemi nebo drapákem.
+- Přijděte nebo přijeďte k ploše a stiskněte akční klávesu pro uvolnění balíků nebo opětovné spuštění stohování.
+- Pro prodej se postavte pěšky ke značce MÍSTO PRODEJE ve vnějším levém rohu odkládací plochy a stiskněte akční klávesu.
+- Funguje s přívěsy Universal Autoload a sběracími vozy balíků ze základní hry a také v multiplayeru.
+
+Nastavení jako tvar stohu, rozestupy balíků, režim uvolnění a velikost zídek lze změnit v autoStackBaleArea.xml.
+]]></cz>
+<ru><![CDATA[
+Площадка автоматической укладки тюков.
+Размеченная площадка для тюков, которая сама укладывает ваши тюки в штабель и отдаёт их как обычные тюки, когда они понадобятся.
+
+- Положите круглые или прямоугольные тюки между жёлтыми столбиками, и они сразу перемещаются в аккуратный штабель между зелёными столбиками.
+- Лежащие круглые тюки укладываются пирамидой в три слоя. Прямоугольные тюки и стоящие круглые тюки укладываются столбиками.
+- Бетонные бортики по обеим сторонам штабеля не дают круглым тюкам скатиться.
+- Уложенные тюки зафиксированы, пока вы их не освободите. После этого это обычные тюки, которые можно взять вилами, захватом или навеской для тюков.
+- Подойдите или подъедьте к площадке и нажмите клавишу действия, чтобы освободить тюки или снова начать укладку.
+- Чтобы продать площадку, встаньте пешком у метки ТОЧКА ПРОДАЖИ во внешнем левом углу зоны выгрузки и нажмите клавишу действия.
+- Работает с прицепами Universal Autoload и подборщиками тюков из базовой игры, а также в мультиплеере.
+
+Настройки, такие как форма штабеля, расстояние между тюками, режим освобождения и размер бортиков, меняются в autoStackBaleArea.xml.
+]]></ru>
+<br><![CDATA[
+Área de empilhamento automático de fardos.
+Um pátio de fardos demarcado que empilha seus fardos para você e os devolve como fardos normais quando você precisar.
+
+- Deixe fardos redondos ou quadrados entre os postes amarelos e eles vão direto para uma pilha organizada entre os postes verdes.
+- Fardos redondos deitados são empilhados em pirâmide com três camadas. Fardos quadrados e fardos redondos em pé são empilhados em colunas.
+- Muretas de concreto dos dois lados da pilha impedem que os fardos redondos rolem para fora.
+- Os fardos empilhados ficam travados até você liberá-los. Depois são fardos normais que você pega com espeto, garfo ou garra.
+- Chegue a pé ou com um veículo e aperte a tecla de ação para liberar os fardos ou voltar a empilhar.
+- Para vendê-la, fique a pé na marca PONTO DE VENDA, no canto externo esquerdo da área de depósito, e aperte a tecla de ação.
+- Funciona com reboques Universal Autoload e recolhedores de fardos do jogo base, e no multijogador.
+
+Ajustes como formato da pilha, espaçamento dos fardos, modo de liberação e tamanho das muretas podem ser alterados em autoStackBaleArea.xml.
+]]></br>
+<nl><![CDATA[
+Automatische balenstapelplaats.
+Een gemarkeerde balenplaats die je balen voor je stapelt en ze weer als normale balen vrijgeeft wanneer je ze nodig hebt.
+
+- Leg ronde of vierkante balen tussen de gele paaltjes en ze worden meteen in een nette stapel tussen de groene paaltjes gezet.
+- Liggende ronde balen worden als piramide in drie lagen gestapeld. Vierkante balen en staande ronde balen worden in kolommen gestapeld.
+- Betonnen muurtjes aan beide kanten van de stapel voorkomen dat ronde balen wegrollen.
+- Gestapelde balen blijven vastgezet tot je ze vrijgeeft. Daarna zijn het normale balen die je met een balenspies, vork of grijper oppakt.
+- Loop of rijd naar de plaats en druk op de actietoets om de balen vrij te geven of opnieuw te stapelen.
+- Om hem te verkopen, ga je te voet bij de markering VERKOOPPUNT in de buitenste linkerhoek van het aflegvlak staan en druk je op de actietoets.
+- Werkt met Universal Autoload-aanhangers en balenverzamelwagens uit het basisspel, en in multiplayer.
+
+Instellingen zoals de stapelvorm, de afstand tussen balen, de vrijgavemodus en de grootte van de muurtjes zijn aan te passen in autoStackBaleArea.xml.
+]]></nl>
+<tr><![CDATA[
+Otomatik balya istifleme alanı.
+Balyalarınızı sizin yerinize istifleyen ve ihtiyacınız olduğunda normal balya olarak geri veren işaretli bir balya alanı.
+
+- Yuvarlak veya kare balyaları sarı direklerin arasına bırakın, hemen yeşil direklerin arasındaki düzgün bir yığına taşınırlar.
+- Yatan yuvarlak balyalar üç kat piramit şeklinde istiflenir. Kare balyalar ve dik duran yuvarlak balyalar sütunlar halinde istiflenir.
+- Yığının iki yanındaki beton duvarlar yuvarlak balyaların yuvarlanıp gitmesini önler.
+- İstiflenen balyalar siz serbest bırakana kadar sabit kalır. Sonra şiş, çatal veya kıskaçla alabileceğiniz normal balyalara dönüşür.
+- Alana yürüyerek ya da araçla yaklaşın ve balyaları serbest bırakmak veya istiflemeyi yeniden başlatmak için eylem tuşuna basın.
+- Satmak için bırakma alanının dış sol köşesindeki SATIŞ NOKTASI yazısının yanında yaya olarak durun ve eylem tuşuna basın.
+- Universal Autoload römorkları ve temel oyundaki balya toplama römorklarıyla, ayrıca çok oyunculu modda çalışır.
+
+İstif şekli, balya aralığı, serbest bırakma modu ve duvar boyutu gibi ayarlar autoStackBaleArea.xml dosyasından değiştirilebilir.
+]]></tr>
     </description>
+
+    <l10n filenamePrefix="translations/translation"/>
     <iconFilename>icon_autoStackBaleArea.dds</iconFilename>
-    <multiplayer supported="true"/>
+    <multiplayer supported="true" />
 
     <extraSourceFiles>
-        <sourceFile filename="scripts/AutoStackBaleAreaStateEvent.lua"/>
+        <sourceFile filename="scripts/AutoStackBaleAreaStateEvent.lua" />
     </extraSourceFiles>
 
     <placeableSpecializations>
-        <specialization name="autoStackBaleArea" className="PlaceableAutoStackBaleArea" filename="scripts/PlaceableAutoStackBaleArea.lua"/>
+        <specialization name="autoStackBaleArea" className="PlaceableAutoStackBaleArea" filename="scripts/PlaceableAutoStackBaleArea.lua" />
     </placeableSpecializations>
 
     <placeableTypes>
         <type name="autoStackBaleArea" parent="simplePlaceable" filename="$dataS/scripts/placeables/Placeable.lua">
-            <specialization name="autoStackBaleArea"/>
+            <specialization name="autoStackBaleArea" />
         </type>
     </placeableTypes>
 
     <storeItems>
-        <storeItem xmlFilename="autoStackBaleArea.xml"/>
+        <storeItem xmlFilename="autoStackBaleArea.xml" />
     </storeItems>
+
 </modDesc>

@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<l10n>
+	<translationContributors></translationContributors>
+	<texts>
+		<text name="asba_storeName" text="Automatischer Ballenstapelplatz" />
+		<text name="asba_storeFunction1" text="Ballen zwischen den gelben Pfosten ablegen, sie werden zwischen den grünen Pfosten gestapelt" />
+		<text name="asba_storeFunction2" text="Stapel freigeben, um Ballen normal aufzunehmen" />
+		<text name="asba_label_drop" text="BALLENABLAGE" />
+		<text name="asba_label_stack" text="BALLENSTAPEL - %s" />
+		<text name="asba_state_locked" text="STAPELN (Ballen fixiert)" />
+		<text name="asba_state_releasedTop" text="FREIGEGEBEN (obere Ballen frei)" />
+		<text name="asba_state_released" text="FREIGEGEBEN (Ballen frei)" />
+		<text name="asba_label_sell" text="VERKAUFSPUNKT (zu Fuß)" />
+		<text name="asba_warn_tooBig" text="Dieser Ballen ist zu groß für die Stapelfläche" />
+		<text name="asba_warn_sizeMismatch" text="Die Ballengröße passt nicht zu den bereits gestapelten Ballen" />
+		<text name="asba_warn_full" text="Die Stapelfläche ist voll (oder die freien Plätze sind blockiert)" />
+		<text name="asba_action_release" text="Gestapelte Ballen freigeben" />
+		<text name="asba_action_start" text="Ballenstapeln starten" />
+		<text name="asba_action_sell" text="Ballenplatz verkaufen (%s)" />
+		<text name="asba_dialog_sell" text="Diesen Ballenplatz verkaufen? Gestapelte Ballen werden freigegeben und bleiben, wo sie sind." />
+	</texts>
+</l10n>

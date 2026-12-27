@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<l10n>
+	<translationContributors></translationContributors>
+	<texts>
+		<text name="asba_storeName" text="Plocha Pro Automatické Stohování Balíků" />
+		<text name="asba_storeFunction1" text="Položte balíky mezi žluté sloupky, budou stohovány mezi zelenými sloupky" />
+		<text name="asba_storeFunction2" text="Uvolněte stoh, abyste mohli balíky normálně naložit" />
+		<text name="asba_label_drop" text="ODKLÁDÁNÍ BALÍKŮ" />
+		<text name="asba_label_stack" text="STOH BALÍKŮ - %s" />
+		<text name="asba_state_locked" text="STOHOVÁNÍ (balíky zajištěny)" />
+		<text name="asba_state_releasedTop" text="UVOLNĚNO (horní balíky volné)" />
+		<text name="asba_state_released" text="UVOLNĚNO (balíky volné)" />
+		<text name="asba_label_sell" text="MÍSTO PRODEJE (pěšky)" />
+		<text name="asba_warn_tooBig" text="Tento balík je pro plochu stohu příliš velký" />
+		<text name="asba_warn_sizeMismatch" text="Velikost balíku neodpovídá balíkům, které už jsou zde naskládané" />
+		<text name="asba_warn_full" text="Plocha stohu je plná (nebo jsou volná místa zablokovaná)" />
+		<text name="asba_action_release" text="Uvolnit naskládané balíky" />
+		<text name="asba_action_start" text="Spustit stohování balíků" />
+		<text name="asba_action_sell" text="Prodat plochu pro balíky (%s)" />
+		<text name="asba_dialog_sell" text="Prodat tuto plochu pro balíky? Naskládané balíky budou uvolněny a zůstanou na místě." />
+	</texts>
+</l10n>

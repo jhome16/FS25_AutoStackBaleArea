@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<l10n>
+	<translationContributors></translationContributors>
+	<texts>
+		<text name="asba_storeName" text="Auto-Stack Bale Area" />
+		<text name="asba_storeFunction1" text="Drop bales between the yellow posts, they get stacked between the green posts" />
+		<text name="asba_storeFunction2" text="Release the stack to pick up bales normally" />
+		<text name="asba_label_drop" text="BALE DROP" />
+		<text name="asba_label_stack" text="BALE STACK - %s" />
+		<text name="asba_state_locked" text="STACKING (bales locked)" />
+		<text name="asba_state_releasedTop" text="RELEASED (top bales free)" />
+		<text name="asba_state_released" text="RELEASED (bales free)" />
+		<text name="asba_label_sell" text="SELL SPOT (on foot)" />
+		<text name="asba_warn_tooBig" text="This bale is too big for the stack area" />
+		<text name="asba_warn_sizeMismatch" text="Bale size doesn't match the bales already stacked here" />
+		<text name="asba_warn_full" text="Bale stack area is full (or the free spots are blocked)" />
+		<text name="asba_action_release" text="Release stacked bales" />
+		<text name="asba_action_start" text="Start bale stacking" />
+		<text name="asba_action_sell" text="Sell bale area (%s)" />
+		<text name="asba_dialog_sell" text="Sell this bale area? Any stacked bales are released and stay where they are." />
+	</texts>
+</l10n>

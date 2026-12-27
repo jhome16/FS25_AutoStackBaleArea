@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<l10n>
+	<translationContributors></translationContributors>
+	<texts>
+		<text name="asba_storeName" text="Zona de Apilado Automático de Pacas" />
+		<text name="asba_storeFunction1" text="Deja las pacas entre los postes amarillos y se apilan entre los postes verdes" />
+		<text name="asba_storeFunction2" text="Libera la pila para recoger las pacas con normalidad" />
+		<text name="asba_label_drop" text="DEPÓSITO DE PACAS" />
+		<text name="asba_label_stack" text="PILA DE PACAS - %s" />
+		<text name="asba_state_locked" text="APILANDO (pacas bloqueadas)" />
+		<text name="asba_state_releasedTop" text="LIBERADAS (pacas superiores libres)" />
+		<text name="asba_state_released" text="LIBERADAS (pacas libres)" />
+		<text name="asba_label_sell" text="PUNTO DE VENTA (a pie)" />
+		<text name="asba_warn_tooBig" text="Esta paca es demasiado grande para la zona de apilado" />
+		<text name="asba_warn_sizeMismatch" text="El tamaño de la paca no coincide con las pacas ya apiladas aquí" />
+		<text name="asba_warn_full" text="La zona de apilado está llena (o los huecos libres están bloqueados)" />
+		<text name="asba_action_release" text="Liberar pacas apiladas" />
+		<text name="asba_action_start" text="Iniciar apilado de pacas" />
+		<text name="asba_action_sell" text="Vender zona de pacas (%s)" />
+		<text name="asba_dialog_sell" text="¿Vender esta zona de pacas? Las pacas apiladas se liberan y se quedan donde están." />
+	</texts>
+</l10n>

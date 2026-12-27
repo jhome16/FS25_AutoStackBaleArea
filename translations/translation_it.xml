@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<l10n>
+	<translationContributors></translationContributors>
+	<texts>
+		<text name="asba_storeName" text="Area di Impilamento Automatico Balle" />
+		<text name="asba_storeFunction1" text="Lascia le balle tra i paletti gialli, vengono impilate tra i paletti verdi" />
+		<text name="asba_storeFunction2" text="Rilascia la pila per raccogliere le balle normalmente" />
+		<text name="asba_label_drop" text="DEPOSITO BALLE" />
+		<text name="asba_label_stack" text="PILA DI BALLE - %s" />
+		<text name="asba_state_locked" text="IMPILAMENTO (balle bloccate)" />
+		<text name="asba_state_releasedTop" text="RILASCIATE (balle in cima libere)" />
+		<text name="asba_state_released" text="RILASCIATE (balle libere)" />
+		<text name="asba_label_sell" text="PUNTO VENDITA (a piedi)" />
+		<text name="asba_warn_tooBig" text="Questa balla è troppo grande per l'area di impilamento" />
+		<text name="asba_warn_sizeMismatch" text="La dimensione della balla non corrisponde alle balle già impilate qui" />
+		<text name="asba_warn_full" text="L'area di impilamento è piena (o i posti liberi sono bloccati)" />
+		<text name="asba_action_release" text="Rilascia le balle impilate" />
+		<text name="asba_action_start" text="Avvia l'impilamento delle balle" />
+		<text name="asba_action_sell" text="Vendi l'area balle (%s)" />
+		<text name="asba_dialog_sell" text="Vendere quest'area balle? Le balle impilate vengono rilasciate e restano dove sono." />
+	</texts>
+</l10n>

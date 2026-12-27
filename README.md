@@ -10,6 +10,7 @@
 - Bales stay real bales the whole time and save with your game like any other bale.
 - Ground is levelled and cleared when you place it.
 - Works with base game and mod bales, and in multiplayer.
+- Available in 11 languages: en, de, fr, es, it, pl, cz, ru, br, nl, tr.
 
 ## How to use
 

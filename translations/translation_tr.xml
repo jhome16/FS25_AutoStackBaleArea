@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<l10n>
+	<translationContributors></translationContributors>
+	<texts>
+		<text name="asba_storeName" text="Otomatik Balya İstifleme Alanı" />
+		<text name="asba_storeFunction1" text="Balyaları sarı direklerin arasına bırakın, yeşil direklerin arasına istiflenir" />
+		<text name="asba_storeFunction2" text="Balyaları normal şekilde almak için yığını serbest bırakın" />
+		<text name="asba_label_drop" text="BALYA BIRAKMA" />
+		<text name="asba_label_stack" text="BALYA YIĞINI - %s" />
+		<text name="asba_state_locked" text="İSTİFLENİYOR (balyalar sabit)" />
+		<text name="asba_state_releasedTop" text="SERBEST (üstteki balyalar serbest)" />
+		<text name="asba_state_released" text="SERBEST (balyalar serbest)" />
+		<text name="asba_label_sell" text="SATIŞ NOKTASI (yaya)" />
+		<text name="asba_warn_tooBig" text="Bu balya istif alanı için çok büyük" />
+		<text name="asba_warn_sizeMismatch" text="Balya boyutu burada zaten istiflenmiş balyalarla uyuşmuyor" />
+		<text name="asba_warn_full" text="İstif alanı dolu (ya da boş yerler engellenmiş)" />
+		<text name="asba_action_release" text="İstiflenmiş balyaları serbest bırak" />
+		<text name="asba_action_start" text="Balya istiflemeyi başlat" />
+		<text name="asba_action_sell" text="Balya alanını sat (%s)" />
+		<text name="asba_dialog_sell" text="Bu balya alanı satılsın mı? İstiflenmiş balyalar serbest bırakılır ve oldukları yerde kalır." />
+	</texts>
+</l10n>

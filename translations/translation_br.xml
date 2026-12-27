@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<l10n>
+	<translationContributors></translationContributors>
+	<texts>
+		<text name="asba_storeName" text="Área de Empilhamento Automático de Fardos" />
+		<text name="asba_storeFunction1" text="Deixe os fardos entre os postes amarelos e eles são empilhados entre os postes verdes" />
+		<text name="asba_storeFunction2" text="Libere a pilha para pegar os fardos normalmente" />
+		<text name="asba_label_drop" text="DEPÓSITO DE FARDOS" />
+		<text name="asba_label_stack" text="PILHA DE FARDOS - %s" />
+		<text name="asba_state_locked" text="EMPILHANDO (fardos travados)" />
+		<text name="asba_state_releasedTop" text="LIBERADOS (fardos de cima livres)" />
+		<text name="asba_state_released" text="LIBERADOS (fardos livres)" />
+		<text name="asba_label_sell" text="PONTO DE VENDA (a pé)" />
+		<text name="asba_warn_tooBig" text="Este fardo é grande demais para a área de empilhamento" />
+		<text name="asba_warn_sizeMismatch" text="O tamanho do fardo não corresponde aos fardos já empilhados aqui" />
+		<text name="asba_warn_full" text="A área de empilhamento está cheia (ou os espaços livres estão bloqueados)" />
+		<text name="asba_action_release" text="Liberar fardos empilhados" />
+		<text name="asba_action_start" text="Iniciar empilhamento de fardos" />
+		<text name="asba_action_sell" text="Vender área de fardos (%s)" />
+		<text name="asba_dialog_sell" text="Vender esta área de fardos? Os fardos empilhados são liberados e ficam onde estão." />
+	</texts>
+</l10n>
