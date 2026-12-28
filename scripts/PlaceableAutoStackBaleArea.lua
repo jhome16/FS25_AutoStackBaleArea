@@ -334,6 +334,8 @@ function PlaceableAutoStackBaleArea.registerFunctions(placeableType)
     SpecializationUtil.registerFunction(placeableType, "asbaGetSlotWorldTransform", PlaceableAutoStackBaleArea.asbaGetSlotWorldTransform)
     SpecializationUtil.registerFunction(placeableType, "asbaPutBaleInSlot", PlaceableAutoStackBaleArea.asbaPutBaleInSlot)
     SpecializationUtil.registerFunction(placeableType, "asbaFreeSlot", PlaceableAutoStackBaleArea.asbaFreeSlot)
+    SpecializationUtil.registerFunction(placeableType, "asbaTrackBaleInSlot", PlaceableAutoStackBaleArea.asbaTrackBaleInSlot)
+    SpecializationUtil.registerFunction(placeableType, "asbaHoldCoveredInPlace", PlaceableAutoStackBaleArea.asbaHoldCoveredInPlace)
     SpecializationUtil.registerFunction(placeableType, "asbaPruneSlots", PlaceableAutoStackBaleArea.asbaPruneSlots)
     SpecializationUtil.registerFunction(placeableType, "asbaAdoptBales", PlaceableAutoStackBaleArea.asbaAdoptBales)
     SpecializationUtil.registerFunction(placeableType, "asbaGetStackedCount", PlaceableAutoStackBaleArea.asbaGetStackedCount)
@@ -394,6 +396,9 @@ end
 
 function PlaceableAutoStackBaleArea.registerSavegameXMLPaths(schema, basePath)
     schema:register(XMLValueType.BOOL, basePath .. "#stackingActive", "Bale stacking active (bales held in place)", true)
+    schema:register(XMLValueType.FLOAT, basePath .. "#curbHalfWidth", "Where the curbs were moved to", nil)
+    schema:register(XMLValueType.INT, basePath .. "#curbGroup", "Curb collision group matched to the bales", nil)
+    schema:register(XMLValueType.INT, basePath .. "#curbMask", "Curb collision mask matched to the bales", nil)
 end
 
 ------------------------------------------------------------------------------------------
@@ -503,6 +508,12 @@ end
 function PlaceableAutoStackBaleArea:loadFromXMLFile(xmlFile, key)
     local spec = getSpec(self)
     spec.stackingActive = xmlFile:getValue(key .. "#stackingActive", true)
+    spec.curbHalfWidth = xmlFile:getValue(key .. "#curbHalfWidth", spec.curbHalfWidth)
+    local group = xmlFile:getValue(key .. "#curbGroup")
+    local mask = xmlFile:getValue(key .. "#curbMask")
+    if group ~= nil and mask ~= nil then
+        spec.curbGroup, spec.curbMask = group, mask
+    end
     if spec.activatable ~= nil then
         spec.activatable:updateText()
     end
@@ -511,6 +522,13 @@ end
 function PlaceableAutoStackBaleArea:saveToXMLFile(xmlFile, key, usedModNames)
     local spec = getSpec(self)
     xmlFile:setValue(key .. "#stackingActive", spec.stackingActive)
+    if spec.curbs ~= nil then
+        xmlFile:setValue(key .. "#curbHalfWidth", spec.curbHalfWidth)
+        if spec.curbGroup ~= nil and spec.curbMask ~= nil then
+            xmlFile:setValue(key .. "#curbGroup", spec.curbGroup)
+            xmlFile:setValue(key .. "#curbMask", spec.curbMask)
+        end
+    end
 end
 
 function PlaceableAutoStackBaleArea:onFinalizePlacement()
@@ -521,7 +539,7 @@ function PlaceableAutoStackBaleArea:onFinalizePlacement()
     -- bales from the savegame are loaded by now or on the next frames; pick up
     -- whatever already sits in the stack spots on the first server update
     spec.adoptPending = true
-    spec.adoptDelay = 500
+    spec.adoptDelay = 0
     self:raiseActive()
 end
 
@@ -582,9 +600,17 @@ function PlaceableAutoStackBaleArea:onUpdate(dt)
             spec.adoptDelay = spec.adoptDelay - dt
             if spec.adoptDelay <= 0 then
                 spec.adoptPending = false
-                self:asbaAdoptBales(true)
-                if not spec.stackingActive then
-                    self:asbaReleaseUncovered()
+                if spec.stackingActive then
+                    -- held stack: snap every bale exactly into its spot and hold it
+                    self:asbaAdoptBales(true, true)
+                else
+                    -- released stack: never move the bales (they have settled
+                    -- against each other, moving them makes them push apart),
+                    -- just remember which spot each one is in
+                    self:asbaAdoptBales(false, false)
+                    if spec.releaseFromTop then
+                        self:asbaHoldCoveredInPlace()
+                    end
                 end
             end
         end
@@ -964,6 +990,32 @@ function PlaceableAutoStackBaleArea:asbaPutBaleInSlot(bale, slot, lock)
     markBaleDirty(bale)
 end
 
+-- remember that a bale sits in this spot without touching it
+function PlaceableAutoStackBaleArea:asbaTrackBaleInSlot(bale, slot)
+    local spec = getSpec(self)
+    self:asbaMatchCurbsToBale(bale)
+    slot.bale = bale
+    spec.baleToSlot[bale] = slot
+    if bale.addDeleteListener ~= nil then
+        bale:addDeleteListener(self, PlaceableAutoStackBaleArea.onStackedBaleDeleted)
+    end
+end
+
+-- top-down release after loading: hold the covered bales where they lie
+function PlaceableAutoStackBaleArea:asbaHoldCoveredInPlace()
+    local spec = getSpec(self)
+    if spec.slotDef == nil then
+        return
+    end
+    for _, slot in ipairs(spec.slots) do
+        local bale = slot.bale
+        if bale ~= nil and isBaleValid(bale) and self:asbaIsSlotCovered(slot) then
+            setRigidBodyType(bale.nodeId, RigidBodyType.KINEMATIC)
+            markBaleDirty(bale)
+        end
+    end
+end
+
 function PlaceableAutoStackBaleArea:asbaFreeSlot(slot)
     local spec = getSpec(self)
     local bale = slot.bale
@@ -1286,7 +1338,10 @@ function PlaceableAutoStackBaleArea:asbaIsSlotBlocked(slot, ignoreBale)
 end
 
 -- pick up bales that already sit in (or very near) stack spots, e.g. after loading a save
-function PlaceableAutoStackBaleArea:asbaAdoptBales(lock)
+function PlaceableAutoStackBaleArea:asbaAdoptBales(lock, moveBales)
+    if moveBales == nil then
+        moveBales = true
+    end
     local spec = getSpec(self)
     local found = overlapArea(self, spec.stackArea, spec.maxHeight + 1)
 
@@ -1317,7 +1372,11 @@ function PlaceableAutoStackBaleArea:asbaAdoptBales(lock)
                     end
                 end
                 if bestSlot ~= nil then
-                    self:asbaPutBaleInSlot(bale, bestSlot, lock)
+                    if moveBales then
+                        self:asbaPutBaleInSlot(bale, bestSlot, lock)
+                    else
+                        self:asbaTrackBaleInSlot(bale, bestSlot)
+                    end
                 end
             end
         end
